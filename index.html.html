@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnSpace — Education Hub</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2741;--text:#eef3ff;--muted:#a7b3ca;--accent:#7c9cff;--accent2:#65e0c2;--line:#2a3857}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1020,#111a30 60%,#10182a);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{font-weight:850;font-size:1.25rem;letter-spacing:-.5px}.brand span{color:var(--accent2)}.nav{display:flex;gap:22px;color:var(--muted);font-size:.93rem}.nav a{color:inherit;text-decoration:none}.nav a:hover{color:white}
+.hero{padding:76px 0 48px;text-align:center}.eyebrow{color:var(--accent2);font-size:.78rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.04;letter-spacing:-2px;margin:16px auto;max-width:780px}
+.lead{color:var(--muted);font-size:1.08rem;line-height:1.7;max-width:650px;margin:0 auto 28px}
+.searchbox{max-width:650px;margin:0 auto;display:flex;background:#f7f9ff;border-radius:16px;padding:7px;box-shadow:0 18px 55px #0005}
+.searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:14px 16px;color:#182238;font-size:1rem}.searchbox button{border:0;border-radius:11px;background:#526fe8;color:white;font-weight:750;padding:0 23px}
+.hint{font-size:.82rem;color:#8492ad;margin-top:12px}.section{padding:35px 0 58px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.sectionhead h2{margin:0;font-size:1.55rem}.sectionhead p{margin:5px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{background:linear-gradient(145deg,var(--panel),#111a2d);border:1px solid var(--line);border-radius:17px;padding:22px;min-height:155px}.tile .emoji{font-size:1.7rem}.tile h3{margin:12px 0 6px}.tile p{margin:0;color:var(--muted);line-height:1.5;font-size:.92rem}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:25px 0;color:#8190aa;font-size:.85rem}
+.hidden{display:none!important}
+.portal{padding:32px 0 65px}.portalhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:24px}.portalhead h1{font-size:2.5rem;margin:0;letter-spacing:-1px}.back{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 15px;border-radius:10px}
+.portal-search{display:flex;gap:10px;margin:20px 0}.portal-search input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 15px;color:white;outline:none}.chips{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 25px}.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:8px 13px;border-radius:99px}.chip.active,.chip:hover{background:#263967;border-color:#607de9;color:white}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.18s}.game:hover{transform:translateY(-3px);border-color:#6684f4}.cover{height:125px;display:grid;place-items:center;font-size:3rem;background:linear-gradient(135deg,#243d70,#182440)}.gamebody{padding:15px}.gamebody h3{margin:0 0 5px}.gamebody p{color:var(--muted);font-size:.86rem;margin:0 0 10px}.tag{font-size:.72rem;color:var(--accent2);font-weight:750}
+.player{margin-top:24px;background:#0a0f1c;border:1px solid var(--line);border-radius:17px;padding:18px}.playerbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.playerbar h2{font-size:1.15rem;margin:0}.playeractions{display:flex;gap:8px}.smallbtn{border:1px solid var(--line);background:var(--panel2);color:white;padding:8px 12px;border-radius:9px}.stage{min-height:330px;background:#111a2b;border-radius:12px;display:grid;place-items:center;padding:18px;text-align:center;overflow:hidden}.stage canvas{max-width:100%;background:#08101c;border-radius:8px;touch-action:manipulation}.stage button{border:0;background:var(--accent);color:#071020;font-weight:800;padding:11px 16px;border-radius:9px}.stage p{color:var(--muted)}
+.notice{color:#8fa0bd;font-size:.8rem;margin-top:12px}
+@media(max-width:760px){.grid,.games{grid-template-columns:repeat(2,1fr)}.hero{padding-top:55px}.nav{gap:12px}.portalhead{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.grid,.games{grid-template-columns:1fr}.searchbox button{padding:0 14px}.nav{display:none}.portal-search{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand">Learn<span>Space</span></div><nav class="nav"><a href="#subjects">Subjects</a><a href="#resources">Resources</a><a href="#about">About</a></nav></header>
+<main id="home">
+<section class="hero wrap">
+<div class="eyebrow">Learn something new every day</div>
+<h1>Curiosity opens the door to <span style="color:var(--accent2)">great things.</span></h1>
+<p class="lead">Explore helpful learning resources, discover new subjects, and build skills at your own pace.</p>
+<form class="searchbox" id="mainSearch"><input id="mainQuery" aria-label="Search learning resources" placeholder="Search lessons, subjects, or topics…" autocomplete="off"><button type="submit">Search</button></form>
+<div class="hint">Search the learning library to find a topic or lesson.</div>
+</section>
+<section class="section wrap" id="subjects"><div class="sectionhead"><div><h2>Explore subjects</h2><p>Start with a topic that interests you.</p></div></div>
+<div class="grid">
+<article class="tile"><div class="emoji">🔬</div><h3>Science</h3><p>Explore the natural world, experiments, and discoveries.</p></article>
+<article class="tile"><div class="emoji">➗</div><h3>Mathematics</h3><p>Build confidence with numbers, patterns, and problem solving.</p></article>
+<article class="tile"><div class="emoji">📚</div><h3>Language Arts</h3><p>Practice reading, writing, vocabulary, and communication.</p></article>
+<article class="tile"><div class="emoji">🌎</div><h3>Social Studies</h3><p>Learn about history, geography, people, and cultures.</p></article>
+<article class="tile"><div class="emoji">💻</div><h3>Technology</h3><p>Discover computing, digital skills, and how things work.</p></article>
+<article class="tile"><div class="emoji">🎨</div><h3>Creative Arts</h3><p>Explore creativity through art, design, and music.</p></article>
+</div></section>
+<section class="section wrap" id="resources"><div class="sectionhead"><div><h2>Learning resources</h2><p>Helpful ways to keep learning.</p></div></div><div class="grid">
+<article class="tile"><div class="emoji">🧭</div><h3>Study guides</h3><p>Organize key ideas and review important concepts.</p></article>
+<article class="tile"><div class="emoji">🧠</div><h3>Practice activities</h3><p>Strengthen your understanding with short exercises.</p></article>
+<article class="tile"><div class="emoji">🚀</div><h3>Skill building</h3><p>Try new challenges and grow your knowledge.</p></article>
+</div></section>
+</main>
+<main id="portal" class="wrap portal hidden">
+<div class="portalhead"><div><div class="eyebrow">Play • Explore • Have fun</div><h1>Game <span style="color:var(--accent2)">Hub</span></h1><p style="color:var(--muted);margin:8px 0 0">Choose a game and jump in.</p></div><button class="back" id="backHome">← Education homepage</button></div>
+<div class="portal-search"><input id="gameSearch" placeholder="Search games…" aria-label="Search games"><button class="smallbtn" id="clearSearch">Clear</button></div>
+<div class="chips" id="chips"></div><div class="games" id="games"></div>
+<section class="player hidden" id="player"><div class="playerbar"><h2 id="playerTitle">Game</h2><div class="playeractions"><button class="smallbtn" id="restart">Restart</button><button class="smallbtn" id="closePlayer">Close</button></div></div><div class="stage" id="stage"></div><div class="notice">These mini-games are built into this page and work without external game embeds.</div></section>
+</main>
+<footer class="wrap" id="about">LearnSpace • A simple place to explore and learn.</footer>
+<script>
+const home=document.getElementById('home'),portal=document.getElementById('portal');
+document.getElementById('mainSearch').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('mainQuery').value.trim();if(q==='1234'){home.classList.add('hidden');portal.classList.remove('hidden');window.scrollTo(0,0)}else{alert(q?'Learning search for “'+q+'” is a demo. Try a subject card below.':'Type a topic to search.')}});
+document.getElementById('backHome').onclick=()=>{portal.classList.add('hidden');home.classList.remove('hidden');document.getElementById('mainQuery').value='';window.scrollTo(0,0)};
+const data=[
+{name:'Snake',cat:'Arcade',emoji:'🐍',desc:'Guide the snake, collect dots, and avoid the walls.',kind:'snake'},
+{name:'Tic-Tac-Toe',cat:'Puzzle',emoji:'⭕',desc:'Play the classic three-in-a-row game against a friend.',kind:'ttt'},
+{name:'Memory Match',cat:'Puzzle',emoji:'🧩',desc:'Flip cards and find matching pairs.',kind:'memory'},
+{name:'Number Tap',cat:'Arcade',emoji:'🔢',desc:'Tap the numbers in order as quickly as you can.',kind:'numbers'},
+{name:'Clicker Challenge',cat:'Idle',emoji:'⚡',desc:'Tap to earn points and beat your personal best.',kind:'clicker'},
+{name:'Quick Math',cat:'Educational',emoji:'➕',desc:'Solve short math questions and build a streak.',kind:'math'},
+{name:'Color Match',cat:'Puzzle',emoji:'🎨',desc:'Find the color named on the screen.',kind:'color'},
+{name:'Reaction Test',cat:'Arcade',emoji:'⏱️',desc:'Wait for the signal, then test your reaction.',kind:'reaction'},
+{name:'Mini Quiz',cat:'Educational',emoji:'💡',desc:'Answer general knowledge questions.',kind:'quiz'}
+];
+let category='All',current=null,cleanup=null;
+const categories=['All','Arcade','Puzzle','Idle','Educational'];
+const chips=document.getElementById('chips'),games=document.getElementById('games'),player=document.getElementById('player'),stage=document.getElementById('stage');
+categories.forEach(c=>{let b=document.createElement('button');b.className='chip'+(c==='All'?' active':'');b.textContent=c;b.onclick=()=>{category=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.textContent===c));render()};chips.appendChild(b)});
+function render(){let q=document.getElementById('gameSearch').value.toLowerCase();games.innerHTML='';data.filter(g=>(category==='All'||g.cat===category)&&(g.name.toLowerCase().includes(q)||g.desc.toLowerCase().includes(q))).forEach(g=>{let el=document.createElement('article');el.className='game';el.innerHTML=`<div class="cover">${g.emoji}</div><div class="gamebody"><h3>${g.name}</h3><p>${g.desc}</p><span class="tag">${g.cat.toUpperCase()}</span></div>`;el.onclick=()=>openGame(g);games.appendChild(el)});if(!games.children.length)games.innerHTML='<p style="color:var(--muted)">No games found. Try another search.</p>'}
+document.getElementById('gameSearch').oninput=render;document.getElementById('clearSearch').onclick=()=>{document.getElementById('gameSearch').value='';render()};
+function openGame(g){if(cleanup)cleanup();current=g;player.classList.remove('hidden');document.getElementById('playerTitle').textContent=g.name;startGame(g);player.scrollIntoView({behavior:'smooth',block:'start'})}
+function startGame(g){if(cleanup)cleanup();stage.innerHTML='';cleanup=null;({snake,ttt,memory,numbers,clicker,math,color,reaction,quiz}[g.kind])()}
+document.getElementById('restart').onclick=()=>current&&startGame(current);document.getElementById('closePlayer').onclick=()=>{if(cleanup)cleanup();player.classList.add('hidden');stage.innerHTML=''};
+function button(text,fn){let b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}function msg(t){let p=document.createElement('p');p.textContent=t;stage.appendChild(p)}
+function snake(){stage.innerHTML='<div><p>Use arrow keys or WASD. Eat the green dot and avoid crashing.</p><canvas id="board" width="360" height="300"></canvas><p id="score">Score: 0</p></div>';let c=document.getElementById('board'),x=c.getContext('2d'),s=[{x:7,y:7},{x:6,y:7},{x:5,y:7}],d={x:1,y:0},food={x:12,y:7},score=0,alive=true;function draw(){x.fillStyle='#08101c';x.fillRect(0,0,360,300);x.fillStyle='#65e0c2';x.fillRect(food.x*20,food.y*20,17,17);x.fillStyle='#7c9cff';s.forEach(p=>x.fillRect(p.x*20,p.y*20,17,17))}function tick(){if(!alive)return;let h={x:s[0].x+d.x,y:s[0].y+d.y};if(h.x<0||h.y<0||h.x>=18||h.y>=15||s.some(p=>p.x===h.x&&p.y===h.y)){alive=false;msg('Game over! Score: '+score+'. Press Restart to play again.');return}s.unshift(h);if(h.x===food.x&&h.y===food.y){score++;document.getElementById('score').textContent='Score: '+score;food={x:Math.floor(Math.random()*18),y:Math.floor(Math.random()*15)}}else s.pop();draw()}function key(e){let k=e.key.toLowerCase();if(k==='arrowup'||k==='w'){if(d.y!==1)d={x:0,y:-1}}if(k==='arrowdown'||k==='s'){if(d.y!==-1)d={x:0,y:1}}if(k==='arrowleft'||k==='a'){if(d.x!==1)d={x:-1,y:0}}if(k==='arrowright'||k==='d'){if(d.x!==-1)d={x:1,y:0}}}window.addEventListener('keydown',key);let timer=setInterval(tick,125);draw();cleanup=()=>{clearInterval(timer);window.removeEventListener('keydown',key)}}
+function ttt(){let board=Array(9).fill(''),turn='X';stage.innerHTML='<div><h3 id="status">Player X turn</h3><div id="tttgrid" style="display:grid;grid-template-columns:repeat(3,80px);gap:7px"></div></div>';let grid=document.getElementById('tttgrid'),status=document.getElementById('status');function check(){for(let a of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(board[a[0]]&&board[a[0]]===board[a[1]]&&board[a[1]]===board[a[2]])return board[a[0]];return board.every(Boolean)?'draw':null}board.forEach((v,i)=>{let b=button('',()=>{if(board[i]||check())return;board[i]=turn;b.textContent=turn;let result=check();if(result)status.textContent=result==='draw'?'It is a draw!':result+' wins!';else{turn=turn==='X'?'O':'X';status.textContent='Player '+turn+' turn'}});b.style.cssText='height:80px;font-size:2rem;background:#1b2741;color:white;border:1px solid #34466d;border-radius:10px';grid.appendChild(b)})}
+function memory(){let vals=['🌙','⭐','🍀','🎈','🌙','⭐','🍀','🎈'].sort(()=>Math.random()-.5),open=[],done=0;stage.innerHTML='<div><h3>Find all four pairs</h3><div id="mem" style="display:grid;grid-template-columns:repeat(4,65px);gap:8px"></div><p id="memstatus">Matches: 0 / 4</p></div>';let grid=document.getElementById('mem');vals.forEach((v,i)=>{let b=button('?',()=>{if(b.disabled||open.length===2||open.some(o=>o.i===i))return;b.textContent=v;open.push({i,b,v});if(open.length===2){if(open[0].v===open[1].v){open.forEach(o=>o.b.disabled=true);done++;document.getElementById('memstatus').textContent='Matches: '+done+' / 4';open=[]}else setTimeout(()=>{open.forEach(o=>o.b.textContent='?');open=[]},650)}});b.style.cssText='height:65px;font-size:1.5rem;background:#1b2741;color:white;border:1px solid #34466d;border-radius:10px';grid.appendChild(b)})}
+function numbers(){let nums=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5),next=1;stage.innerHTML='<div><h3>Tap numbers from 1 to 9</h3><div id="numgrid" style="display:grid;grid-template-columns:repeat(3,65px);gap:8px"></div><p id="numstatus">Next: 1</p></div>';let grid=document.getElementById('numgrid');nums.forEach(n=>{let b=button(n,()=>{if(n!==next){document.getElementById('numstatus').textContent='Find '+next+' first.';return}b.disabled=true;b.style.opacity='.35';next++;document.getElementById('numstatus').textContent=next===10?'Completed!':'Next: '+next});b.style.cssText='height:65px;font-size:1.3rem;background:#1b2741;color:white;border:1px solid #34466d;border-radius:10px';grid.appendChild(b)})}
+function clicker(){let n=0;stage.innerHTML='<div><h3>Tap to collect points</h3><div id="count" style="font-size:3rem;font-weight:800;margin:20px">0</div></div>';let b=button('＋ Add point',()=>{document.getElementById('count').textContent=++n});stage.firstChild.appendChild(b)}
+function math(){let a=Math.ceil(Math.random()*12),b=Math.ceil(Math.random()*12),ans=a+b;stage.innerHTML=`<div><h3>${a} + ${b} = ?</h3><input id="mathans" type="number" style="padding:12px;border-radius:8px;border:0;width:120px"><button id="mathcheck">Check</button><p id="mathmsg"></p></div>`;document.getElementById('mathcheck').onclick=()=>document.getElementById('mathmsg').textContent=Number(document.getElementById('mathans').value)===ans?'Correct! Great work.':'Not quite. Try again.'}
+function color(){let opts=['blue','green','purple','orange'],answer=opts[Math.floor(Math.random()*4)],shown=opts.filter(x=>x!==answer).concat(answer).sort(()=>Math.random()-.5);stage.innerHTML=`<div><h3>Choose the color: <span style="color:${answer}">${answer.toUpperCase()}</span></h3><div id="colors" style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center"></div><p id="colormsg"></p></div>`;shown.forEach(c=>{let b=button(c,()=>document.getElementById('colormsg').textContent=c===answer?'Correct!':'Try again.');b.style.background=c;b.style.color=c==='orange'?'#111':'white';document.getElementById('colors').appendChild(b)})}
+function reaction(){stage.innerHTML='<div><h3 id="reactmsg">Press Start, then wait for green.</h3><button id="reactstart">Start</button><div id="reactarea" style="margin:18px auto;padding:35px;background:#26334d;border-radius:12px;min-width:220px">Wait…</div></div>';let area=document.getElementById('reactarea'),start=document.getElementById('reactstart'),timer,ready=false,t0;start.onclick=()=>{start.disabled=true;ready=false;area.style.background='#9b4b5b';area.textContent='Wait for green…';timer=setTimeout(()=>{ready=true;t0=performance.now();area.style.background='#238a68';area.textContent='CLICK NOW';},1200+Math.random()*2500)};area.onclick=()=>{if(!start.disabled)return;if(!ready){clearTimeout(timer);area.textContent='Too soon! Restart to try again.';return}document.getElementById('reactmsg').textContent='Reaction time: '+Math.round(performance.now()-t0)+' ms';start.disabled=false;area.style.background='#26334d';area.textContent='Press Start again'};cleanup=()=>clearTimeout(timer)}
+function quiz(){let qs=[['Which planet is known as the Red Planet?',['Mars','Venus','Jupiter'],0],['How many sides does a hexagon have?',['Five','Six','Eight'],1],['What is the largest ocean?',['Atlantic','Indian','Pacific'],2]],i=0;function show(){let q=qs[i];stage.innerHTML=`<div><h3>Question ${i+1} of ${qs.length}</h3><p>${q[0]}</p><div id="answers" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"></div><p id="quizmsg"></p></div>`;q[1].forEach((v,j)=>{let b=button(v,()=>{document.getElementById('quizmsg').textContent=j===q[2]?'Correct!':'Good try!';setTimeout(()=>{i++;if(i<qs.length)show();else stage.innerHTML='<h2>Quiz complete! 🎉</h2>'},750)});document.getElementById('answers').appendChild(b)})}show()}
+render();
+</script>
+</body>
+</html>
